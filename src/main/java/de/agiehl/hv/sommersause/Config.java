@@ -8,6 +8,7 @@ public class Config {
     private String url = "https://www.unser-ferienprogramm.de/frankenthal/programm.php?x=alle";
     private String stateFile = "sommersause_state.txt";
     private String contentFile = "sommersause_content.txt";
+    private String heartbeatFile = "sommersause_heartbeat.txt";
 
     public static Config parse(String[] args) throws ParseException {
         Options options = new Options();
@@ -44,6 +45,12 @@ public class Config {
                 .desc("File to store last content")
                 .build());
 
+        options.addOption(Option.builder("h")
+                .longOpt("heartbeat-file")
+                .hasArg()
+                .desc("File to store last heartbeat date")
+                .build());
+
         CommandLineParser parser = new DefaultParser();
         CommandLine cmd = parser.parse(options, args);
 
@@ -59,6 +66,9 @@ public class Config {
         }
         if (cmd.hasOption("content-file")) {
             config.contentFile = cmd.getOptionValue("content-file");
+        }
+        if (cmd.hasOption("heartbeat-file")) {
+            config.heartbeatFile = cmd.getOptionValue("heartbeat-file");
         }
 
         return config;
@@ -82,5 +92,9 @@ public class Config {
 
     public String getContentFile() {
         return contentFile;
+    }
+
+    public String getHeartbeatFile() {
+        return heartbeatFile;
     }
 }

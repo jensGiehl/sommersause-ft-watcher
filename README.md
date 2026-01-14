@@ -4,6 +4,8 @@ This application monitors the website [unser-ferienprogramm.de/frankenthal](http
 
 It also tracks connection errors. If the website cannot be reached 20 times in a row, an error notification is sent.
 
+Additionally, it sends a daily heartbeat message around 10:00 AM to confirm it's still active.
+
 ## Prerequisites
 
 *   Java 23
@@ -23,6 +25,7 @@ The application is configured using command-line arguments.
 *   `-u` or `--url`: The URL to monitor (default: `https://www.unser-ferienprogramm.de/frankenthal/programm.php?x=alle`).
 *   `-s` or `--state-file`: File path to store the error state (default: `sommersause_state.txt`).
 *   `-f` or `--content-file`: File path to store the last content (default: `sommersause_content.txt`).
+*   `-h` or `--heartbeat-file`: File path to store the last heartbeat date (default: `sommersause_heartbeat.txt`).
 
 ## Telegram Bot Setup
 
@@ -67,3 +70,4 @@ The application is configured using command-line arguments.
     *   **Change Detected:** A Telegram message is sent with the link, and the new content is saved.
     *   **No Change:** Nothing happens.
 *   **Error Handling:** If the website is unreachable, an error counter in the state file is incremented. If it reaches 20, a Telegram alert is sent, and the counter is reset.
+*   **Heartbeat:** Once a day, after 10:00 AM, a "Sommersause Watcher ist aktiv" message is sent. The date of the last heartbeat is stored in `sommersause_heartbeat.txt`.

@@ -8,10 +8,14 @@ public class Main {
             Config config = Config.parse(args);
 
             TelegramNotifier notifier = new TelegramNotifier(config.getTelegramBotToken(), config.getTelegramChatId());
-            StateStore stateStore = new StateStore(config.getStateFile(), config.getContentFile());
+            StateStore stateStore = new StateStore(config.getStateFile(), config.getContentFile(), config.getHeartbeatFile());
+            
             WebsiteChecker checker = new WebsiteChecker(config.getUrl(), notifier, stateStore);
-
             checker.check();
+
+            HeartbeatChecker heartbeat = new HeartbeatChecker(notifier, stateStore);
+            heartbeat.check();
+
         } catch (ParseException e) {
             System.err.println("Error parsing arguments: " + e.getMessage());
             System.exit(1);
